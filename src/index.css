@@ -1,0 +1,136 @@
+@import 'tailwindcss';
+@import '@fontsource/be-vietnam-pro/400.css';
+@import '@fontsource/be-vietnam-pro/500.css';
+@import '@fontsource/be-vietnam-pro/600.css';
+@import '@fontsource/be-vietnam-pro/700.css';
+@import '@fontsource-variable/jetbrains-mono';
+
+/* Vietnamese primary-school handwriting. Declared by hand because the packaged
+   unicode-range leaves out the Vietnamese letters the file does contain. */
+@font-face {
+  font-family: 'Playwrite VN';
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/playwrite-vn/files/playwrite-vn-latin-400-normal.woff2') format('woff2');
+}
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Light: a school notebook in violet ink, marked in red pen. */
+:root {
+  color-scheme: light;
+  --paper: #fbfcff;
+  --surface: #ffffff;
+  --soft: #eff2fb;
+  --line: #d3ddf0;
+  --ink: #211a47;
+  --muted: #5b5680;
+  --accent: #43279a;
+  --on-accent: #ffffff;
+  --red: #c41c33;
+  --grid-major: #c9d6ee99;
+  --grid-minor: #c9d6ee40;
+}
+
+/* Dark: the classroom chalkboard. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #15362d;
+  --surface: #1c4338;
+  --soft: #112c25;
+  --line: #3b6656;
+  --ink: #f2f5ea;
+  --muted: #b5cbbf;
+  --accent: #f5dc7d;
+  --on-accent: #1c2b22;
+  --red: #ffa99e;
+  --grid-major: #ffffff12;
+  --grid-minor: #ffffff06;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-red: var(--red);
+
+  /* Notebook covers, one per branch. All carry white text at AA contrast. */
+  --color-core: #2b63b5;
+  --color-oop: #11776a;
+  --color-solid: #a05a08;
+  --color-patterns: #b0356b;
+  --color-spring: #3c7624;
+  --color-boot: #4d5873;
+
+  --font-sans: 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-hand: 'Playwrite VN', cursive;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply text-balance font-bold tracking-tight;
+  }
+  h1 {
+    @apply text-3xl leading-tight sm:text-4xl;
+  }
+  h2 {
+    @apply text-2xl leading-snug;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+/* "Ô ly" paper: 24px squares, each split into four lines. */
+@utility oly {
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size:
+    24px 24px,
+    24px 24px,
+    6px 6px,
+    6px 6px;
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-2 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-accent text-on-accent hover:bg-accent/85;
+}
+@utility btn-quiet {
+  @apply btn border border-line bg-surface text-ink hover:border-accent;
+}
+@utility link {
+  @apply font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
