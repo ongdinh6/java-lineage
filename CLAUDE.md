@@ -71,3 +71,5 @@ Colors are CSS variables in `src/index.css`, with a light "school notebook" them
 ## Deployment
 
 Routes are real paths (`/articles/hashmap`), so a static host must return `index.html` for any path that is not a file.
+
+Pushing to `main` deploys to GitHub Pages through `.github/workflows/static.yml`. The site is served under `/java-lineage/`, so the workflow passes Vite's `--base`, and the router reads it from `import.meta.env.BASE_URL`. Use router links, or `BASE_URL` for files in `public/`, instead of hardcoded root paths in components. The workflow copies `index.html` to `404.html` so deep links load; Pages still sends them with a 404 status.
